@@ -16,42 +16,42 @@ llm = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-@tool
-def calculator(a: int, b: int) -> int:
-    """ Multiply two integers."""                                #langchain automatically extracts function name, description , parameter names and types and builds tool schema for us 
-    return a * b
+# @tool
+# def calculator(a: int, b: int) -> int:
+#     """ Multiply two integers."""                                #langchain automatically extracts function name, description , parameter names and types and builds tool schema for us 
+#     return a * b
 
-tool_map = {
-    "calculator": calculator
-}
+# tool_map = {
+#     "calculator": calculator
+# }
 
 
-llm_with_tools = llm.bind_tools([calculator])
+# llm_with_tools = llm.bind_tools([calculator])
 
-response = llm_with_tools.invoke(
-    "Multiply 25 and 18"
-)
+# response = llm_with_tools.invoke(
+#     "Multiply 25 and 18"
+# )
 
-tool_call = response.tool_calls[0]
+# tool_call = response.tool_calls[0]
 
-tool_name = tool_call["name"]
-arguments = tool_call["args"]
+# tool_name = tool_call["name"]
+# arguments = tool_call["args"]
 
-tool = tool_map[tool_name]
-result = tool.invoke(arguments)
-tool_message = ToolMessage(
-    content = str(result),
-    tool_call_id= tool_call["id"]
-)
+# tool = tool_map[tool_name]
+# result = tool.invoke(arguments)
+# tool_message = ToolMessage(
+#     content = str(result),
+#     tool_call_id= tool_call["id"]
+# )
 
-messages = [
-    HumanMessage(content="Multiply 25 and 18"),
-    response,
-    tool_message
-]
+# messages = [
+#     HumanMessage(content="Multiply 25 and 18"),
+#     response,
+#     tool_message
+# ]
 
-final_response = llm_with_tools.invoke(messages)
-print(final_response)
+# final_response = llm_with_tools.invoke(messages)
+# print(final_response)
 # messages = [
 #     SystemMessage(
 #         content="""You are an enthusiastic teacher.
@@ -67,5 +67,29 @@ print(final_response)
 
 # response = llm.invoke(messages)
 
+
+messages = [
+    SystemMessage(
+        content="you are a helpful AI backend mentor"
+    )
+]
+
+while True:
+    user_input = input("you:")
+
+    if user_input.lower() == "exit":
+        break
+
+    messages.append(
+        HumanMessage(
+            content= user_input
+        )
+    )
+
+    response = llm.invoke(messages)
+
+    print(response)
+
+    messages.append(response)
 
 
